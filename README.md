@@ -5,17 +5,6 @@
 올리브영 테크블로그 [45분 배치에서 준실시간으로](https://oliveyoung.tech/2026-04-22/display-benefits-migration/)의 구조를 Book 도메인으로 재해석했습니다.
 
 
-
-
-## 시나리오 문서
-
-| 문서 | 설명 |
-|------|------|
-| [procedure_scenario.md](https://github.com/choiao0/book-kafka-eda/blob/main/src/main/resources/procedure_scenario.md) | 배치 프로시저 기반 구조에서 발생하는 데이터 정합성 문제 재현 |
-| [kafka_scenario.md](https://github.com/choiao0/book-kafka-eda/blob/main/src/main/resources/kafka_scenario.md) | Kafka 이벤트 스트림 기반으로 전환 후 정합성 개선 과정 |
-
-
-
 ## Problem
 
 
@@ -49,44 +38,28 @@ Spring Batch (주기적 실행)
 <img width="663" height="432" alt="스크린샷 2026-05-15 오전 10 36 41" src="https://github.com/user-attachments/assets/8ad7a8c6-2a4b-4fe6-9ca2-e98ba5e024fd" />
 
 
-## Tech Stack
+## 시나리오
 
-| 구분 | 기술 |
+| 문서 | 설명 |
 |------|------|
-| Language | Java 17 |
-| Framework | Spring Boot 3, Spring Batch, Spring Kafka |
-| Database | MySQL 8 |
-| Message Broker | Apache Kafka |
-| Infra | Docker, Docker Compose |
-| UI | Kafdrop (Kafka 모니터링) |
+| [procedure_scenario.md](https://github.com/choiao0/book-kafka-eda/blob/main/src/main/resources/procedure_scenario.md) | 배치 프로시저 기반 구조에서 발생하는 데이터 정합성 문제 재현 |
+| [kafka_scenario.md](https://github.com/choiao0/book-kafka-eda/blob/main/src/main/resources/kafka_scenario.md) | Kafka 이벤트 스트림 기반으로 전환 후 정합성 개선 과정 |
 
-
-
-## Architecture
-
-### 하이브리드 처리 전략
-
-| 프로모션 | 처리 방식 | 이유 |
-|----------|-----------|------|
-| 베스트셀러 | Spring Batch | 변경 주기가 길어 배치로 충분 |
-| 할인 | Kafka 이벤트 | 수시 변경, 즉시 반영 필요 |
-| 선착순 증정 | Kafka 이벤트 | 재고 소진 즉시 반영 필수 |
-
-
-
+<!--
 ## 구현 과정
 
 <img width="738" height="548" alt="스크린샷 2026-05-12 오후 8 37 11" src="https://github.com/user-attachments/assets/156fdf81-1849-4652-bf80-d3944f8196ca" />
 <img width="738" height="433" alt="스크린샷 2026-05-12 오후 8 37 29" src="https://github.com/user-attachments/assets/e2dc2220-287b-4bb5-b3c4-448bbf07f126" />
 <img width="738" height="236" alt="스크린샷 2026-05-12 오후 8 37 49" src="https://github.com/user-attachments/assets/97623a6e-00d7-4adc-9b61-61f45d229036" />
 
-
+-->
 
 ## Database Schema
 
 ### ERD 설계
 
-<img width="1440" height="2024" alt="image" src="https://github.com/user-attachments/assets/2d7903cc-a98d-4e98-a2f0-7924446ad072" />
+<!--<img width="1440" height="2024" alt="image" src="https://github.com/user-attachments/assets/2d7903cc-a98d-4e98-a2f0-7924446ad072" />-->
+<img width="1000" height="800" alt="image" src="https://github.com/user-attachments/assets/0864cbd8-45bd-4b38-a499-56fa951864c7" />
 
 
 | 테이블 | 설명 |
@@ -124,6 +97,17 @@ Spring Batch (주기적 실행)
 <img width="751" height="497" alt="스크린샷 2026-05-15 오전 11 03 58" src="https://github.com/user-attachments/assets/fcec7f3f-0ebd-4b25-95aa-06266b4524a9" />
 <img width="751" height="426" alt="스크린샷 2026-05-15 오전 11 04 18" src="https://github.com/user-attachments/assets/6940bcf8-fb43-44f2-8b03-25a0f2c98fae" />
 
+
+## Tech Stack
+
+| 구분 | 기술 |
+|------|------|
+| Language | Java 17 |
+| Framework | Spring Boot 3, Spring Batch, Spring Kafka |
+| Database | MySQL 8 |
+| Message Broker | Apache Kafka |
+| Infra | Docker, Docker Compose |
+| UI | Kafdrop (Kafka 모니터링) |
 
 
 ## 📎 References
