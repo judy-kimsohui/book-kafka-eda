@@ -7,7 +7,6 @@
 
 ## Problem
 
-
 ```
 [기존 문제 — 배치 단일 프로시저 방식]
 
@@ -35,8 +34,9 @@ Spring Batch (주기적 실행)
   → 카드/상세 모두 동일한 최신 데이터 반영  
 ```
 
-<img width="663" height="432" alt="스크린샷 2026-05-15 오전 10 36 41" src="https://github.com/user-attachments/assets/8ad7a8c6-2a4b-4fe6-9ca2-e98ba5e024fd" />
+<img width="640" height="432" alt="스크린샷 2026-05-15 오전 10 36 41" src="https://github.com/user-attachments/assets/8ad7a8c6-2a4b-4fe6-9ca2-e98ba5e024fd" />
 
+</br>
 
 ## 데이터
 
@@ -44,7 +44,7 @@ Spring Batch (주기적 실행)
 
 <img width="2582" height="738" alt="image" src="https://github.com/user-attachments/assets/e417517b-59eb-452c-a4e7-5d26c207bd99" />
 
-
+</br>
 
 ## 시나리오
 
@@ -62,12 +62,14 @@ Spring Batch (주기적 실행)
 
 -->
 
+</br>
+
 ## Database Schema
 
 ### ERD 설계
 
 <!--<img width="1440" height="2024" alt="image" src="https://github.com/user-attachments/assets/2d7903cc-a98d-4e98-a2f0-7924446ad072" />-->
-<img width="1000" height="800" alt="image" src="https://github.com/user-attachments/assets/0864cbd8-45bd-4b38-a499-56fa951864c7" />
+<img width="800" height="700" alt="image" src="https://github.com/user-attachments/assets/0864cbd8-45bd-4b38-a499-56fa951864c7" />
 
 
 | 테이블 | 설명 |
@@ -80,6 +82,7 @@ Spring Batch (주기적 실행)
 | `BATCH_JOB_LOG` | Spring Batch 실행 이력 |
 | `KAFKA_EVENT_LOG` | 이벤트 발행/소비 이력 |
 
+</br>
 
 ## 개선 효과
 
@@ -99,12 +102,15 @@ Spring Batch (주기적 실행)
    - kafka 이벤트 스트림 기반 구조로 개선 후, 변경된 상품의 이벤트만 처리하므로 불필요한 전체 조회와 갱신을 줄일 수 있었습니다.
             <img width="1255" height="84" alt="스크린샷 2026-05-15 오전 10 59 46" src="https://github.com/user-attachments/assets/ee0e7ab4-c6c0-4143-88aa-2fda44a06833" />
 
+</br>
 
 ## 결과 요약
             
 <img width="751" height="497" alt="스크린샷 2026-05-15 오전 11 03 58" src="https://github.com/user-attachments/assets/fcec7f3f-0ebd-4b25-95aa-06266b4524a9" />
 <img width="751" height="426" alt="스크린샷 2026-05-15 오전 11 04 18" src="https://github.com/user-attachments/assets/6940bcf8-fb43-44f2-8b03-25a0f2c98fae" />
 
+
+</br>
 
 ## Tech Stack
 
@@ -117,6 +123,7 @@ Spring Batch (주기적 실행)
 | Infra | Docker, Docker Compose |
 | UI | Kafdrop (Kafka 모니터링) |
 
+</br>
 
 ## 📎 References
 
