@@ -18,6 +18,7 @@
 
 ## Problem
 
+
 ```
 [기존 문제 — 배치 단일 프로시저 방식]
 
@@ -29,6 +30,9 @@ Spring Batch (주기적 실행)
 고객이 카드에서 "선착순 증정" 태그를 보고 상세 진입
 → 혜택이 이미 마감된 상태 → 데이터 정합성 깨짐
 ```
+
+<img width="628" height="348" alt="스크린샷 2026-05-14 오후 5 34 08" src="https://github.com/user-attachments/assets/78e11521-76ac-435a-a846-3c9594961a26" />
+
 
 ## Solution
 
@@ -42,6 +46,7 @@ Spring Batch (주기적 실행)
   → 카드/상세 모두 동일한 최신 데이터 반영  
 ```
 
+<img width="663" height="432" alt="스크린샷 2026-05-15 오전 10 36 41" src="https://github.com/user-attachments/assets/8ad7a8c6-2a4b-4fe6-9ca2-e98ba5e024fd" />
 
 
 ## Tech Stack
@@ -83,7 +88,6 @@ Spring Batch (주기적 실행)
 
 <img width="1440" height="2024" alt="image" src="https://github.com/user-attachments/assets/2d7903cc-a98d-4e98-a2f0-7924446ad072" />
 
-### 테이블 설명
 
 | 테이블 | 설명 |
 |--------|------|
@@ -95,6 +99,28 @@ Spring Batch (주기적 실행)
 | `BATCH_JOB_LOG` | Spring Batch 실행 이력 |
 | `KAFKA_EVENT_LOG` | 이벤트 발행/소비 이력 |
 
+
+## 개선 효과
+
+1. 데이터 정합성 개선
+   - 개선 전
+     - 상품 상세 화면은 원본 테이블을 직접 조회하고, 상품 목록 화면은 배치 결과 테이블을 조회했기 때문에 두 화면 간 상태 불일치가 발생했습니다.
+
+   - 개선 후 
+     - Kafka 이벤트 기반 구조에서는 `gift_promotion` 상태 변경 시 `book_display_info`를 즉시 갱신하므로, 상품 목록과 상세 화면의 상태 차이를 줄일 수 있습니다.
+
+
+2. DB I/O 감소
+
+   - 개선 전 배치 구조는 `book_display_info` 전체 프로모션 데이터를 반복적으로 재계산해 불필요한 DB I/O가 있었습니다.
+            <img width="1245" height="49" alt="스크린샷 2026-05-15 오전 10 53 51" src="https://github.com/user-attachments/assets/5879b06f-a5d3-4322-bfe8-d766b328f736" />
+
+   - kafka 이벤트 스트림 기반 구조로 개선 후, 변경된 상품의 이벤트만 처리하므로 불필요한 전체 조회와 갱신을 줄일 수 있었습니다.
+            <img width="1255" height="84" alt="스크린샷 2026-05-15 오전 10 59 46" src="https://github.com/user-attachments/assets/ee0e7ab4-c6c0-4143-88aa-2fda44a06833" />
+
+
+## 결과 요약
+            
 <img width="751" height="497" alt="스크린샷 2026-05-15 오전 11 03 58" src="https://github.com/user-attachments/assets/fcec7f3f-0ebd-4b25-95aa-06266b4524a9" />
 <img width="751" height="426" alt="스크린샷 2026-05-15 오전 11 04 18" src="https://github.com/user-attachments/assets/6940bcf8-fb43-44f2-8b03-25a0f2c98fae" />
 
