@@ -38,6 +38,14 @@ Spring Batch (주기적 실행)
 <img width="663" height="432" alt="스크린샷 2026-05-15 오전 10 36 41" src="https://github.com/user-attachments/assets/8ad7a8c6-2a4b-4fe6-9ca2-e98ba5e024fd" />
 
 
+## 데이터
+
+국립중앙도서관의 도서데이터 5만건을 정제하여 사용했습니다.
+
+<img width="2582" height="738" alt="image" src="https://github.com/user-attachments/assets/e417517b-59eb-452c-a4e7-5d26c207bd99" />
+
+
+
 ## 시나리오
 
 | 문서 | 설명 |
