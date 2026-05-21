@@ -44,7 +44,7 @@ Spring Batch (주기적 실행)
 
 
 
-## 🛠 Tech Stack
+## Tech Stack
 
 | 구분 | 기술 |
 |------|------|
