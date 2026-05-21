@@ -40,7 +40,7 @@ Spring Batch (주기적 실행)
 
 ## 데이터
 
-국립중앙도서관의 도서데이터 5만건을 정제하여 사용했습니다.
+국립중앙도서관의 [도서데이터 5만건](https://www.bigdata-culture.kr/bigdata/user/data_market/detail.do?id=63513d7b-9b87-4ec1-a398-0a18ecc45411)을 정제하여 사용했습니다.
 
 <img width="2582" height="738" alt="image" src="https://github.com/user-attachments/assets/e417517b-59eb-452c-a4e7-5d26c207bd99" />
 
